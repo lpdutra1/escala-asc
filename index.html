@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala ASC-ASD - Avaliação de Ansiedade no TEA</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background: #f8f9fa;
+            --border-color: #e9ecef;
+            --text-color: #333;
+            --alert-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+
+        .intro-box {
+            background-color: #eaf2f8;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        td:nth-child(2) {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .radio-group label {
+            display: block;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .radio-group input[type="radio"] {
+            transform: scale(1.2);
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #result-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .result-card {
+            background: #fdfefe;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-box {
+            background-color: #fdedec;
+            border: 1px solid var(--alert-color);
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .subscale-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .subscale-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .answers-log {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+
+        .print-btn {
+            background-color: #27ae60;
+            margin-top: 20px;
+        }
+
+        .print-btn:hover {
+            background-color: #219653;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos para impressão / PDF */
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            button { display: none; }
+            .intro-box { border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="form-section">
+        <h1>Escala ASC-ASD (Avaliação de Ansiedade no TEA)</h1>
+        
+        <div class="intro-box">
+            <h3>O que é esta escala e qual o seu objetivo?</h3>
+            <p>A ansiedade é uma das comorbidades mais frequentes em crianças e adolescentes com Transtorno do Espectro Autista (TEA), mas ela costuma se manifestar de forma diferente da população neurotípica. Sintomas como o medo excessivo de quebras na rotina, hipersensibilidade a barulhos ou luzes, e o travamento diante de imprevistos são manifestações típicas de ansiedade no autismo.</p>
+            <p>O objetivo deste questionário é identificar a presença e a intensidade de sintomas ansiosos, dividindo-os em quatro áreas fundamentais: <strong>Ansiedade Social/Desempenho</strong>, <strong>Sintomas Físicos (Somáticos)</strong>, <strong>Ansiedade de Separação</strong> e <strong>Intolerância à Incerteza (Rigidez)</strong>.</p>
+            
+            <h3>Como preencher o questionário?</h3>
+            <ul>
+                <li><strong>Quem deve responder:</strong> Pais ou cuidadores principais da criança/adolescente.</li>
+                <li><strong>Período de observação:</strong> Pense em como o seu filho tem se comportado e reagido ao longo das <strong>últimas semanas</strong>.</li>
+                <li><strong>Critério de escolha:</strong>
+                    <ul>
+                        <li><strong>0 = Nunca:</strong> O comportamento não ocorre.</li>
+                        <li><strong>1 = Às vezes:</strong> Ocorre de forma esporádica.</li>
+                        <li><strong>2 = Frequentemente:</strong> Ocorre com regularidade e chama a atenção.</li>
+                        <li><strong>3 = Sempre:</strong> Padrão constante diante da situação.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <form id="ascForm">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Comportamento Observado</th>
+                            <th>0<br><small>(Nunca)</small></th>
+                            <th>1<br><small>(Às vezes)</small></th>
+                            <th>2<br><small>(Frequente)</small></th>
+                            <th>3<br><small>(Sempre)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsBody">
+                        </tbody>
+                </table>
+            </div>
+            <button type="submit">Gerar Relatório Clínico</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h1>Relatório da Escala ASC-ASD</h1>
+        <p><strong>Data da Avaliação:</strong> <span id="evalDate"></span></p>
+
+        <div class="alert-box" id="severeAlert">
+            ⚠️ <strong>ALERTA CLÍNICO:</strong> O paciente pontuou nível SEVERO em uma ou mais subescalas. Mesmo que o escore total seja moderado, isso indica sofrimento psíquico agudo em áreas específicas. Recomenda-se avaliação direta para intervenções direcionadas (Ex: Integração Sensorial ou TCC focada).
+        </div>
+
+        <div class="result-card">
+            <h2>Escore Total: <span id="totalScore"></span> / 72</h2>
+            <p><strong id="totalInterpret"></strong></p>
+            <p id="totalDesc"></p>
+        </div>
+
+        <h3>Análise por Subescalas</h3>
+        <div class="subscale-grid">
+            <div class="subscale-item">
+                <h4>Ansiedade de Performance / Social</h4>
+                <p>Medo do julgamento e interações sociais.</p>
+                <strong>Pontuação: <span id="scorePA"></span> / 15</strong>
+                <p>Nível: <strong id="levelPA"></strong></p>
+            </div>
+            <div class="subscale-item">
+                <h4>Sintomas Somáticos / Despertar Ansioso</h4>
+                <p>Ativação física (taquicardia, falta de ar).</p>
+                <strong>Pontuação: <span id="scoreAA"></span> / 18</strong>
+                <p>Nível: <strong id="levelAA"></strong></p>
+            </div>
+            <div class="subscale-item">
+                <h4>Ansiedade de Separação</h4>
+                <p>Sofrimento ao afastar-se de cuidadores.</p>
+                <strong>Pontuação: <span id="scoreSA"></span> / 18</strong>
+                <p>Nível: <strong id="levelSA"></strong></p>
+            </div>
+            <div class="subscale-item">
+                <h4>Intolerância à Incerteza / Rigidez</h4>
+                <p>Estresse por imprevistos e hipersensibilidade.</p>
+                <strong>Pontuação: <span id="scoreU"></span> / 24</strong>
+                <p>Nível: <strong id="levelU"></strong></p>
+            </div>
+        </div>
+
+        <div class="answers-log">
+            <h4>Registro de Respostas:</h4>
+            <ul id="answersList" style="list-style-type: none; padding-left: 0;"></ul>
+        </div>
+
+        <button type="button" class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+        <button type="button" style="background-color:#7f8c8d; margin-top:10px;" onclick="location.reload()">Refazer Teste</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        "De repente, meu filho sente muito medo sem nenhum motivo aparente.",
+        "Meu filho se preocupa com o que as outras pessoas pensam dele (ex: medo de parecer diferente).",
+        "O coração do meu filho de repente começa a bater rápido demais sem motivo.",
+        "Meu filho fica com medo ao fazer testes/atividades com medo de errar ou não entender as perguntas.",
+        "Meu filho se preocupa que as pessoas esbarrem nele ou o toquem em locais cheios/movimentados.",
+        "Meu filho tem medo de lugares cheios (shoppings, cinemas, ônibus, parquinhos) por medo de se separar da família.",
+        "Meu filho se preocupa em ir mal nos deveres ou atividades escolares.",
+        "Meu filho de repente sente como se não conseguisse respirar, mesmo sem haver nenhum motivo médico.",
+        "Meu filho tem medo de coisas novas, pessoas novas ou lugares novos.",
+        "Meu filho tem medo de entrar em uma sala cheia de pessoas.",
+        "Meu filho se preocupa na hora de ir para a cama à noite porque não gosta de ficar longe dos pais/família.",
+        "Quando meu filho tem um problema, ele fica trêmulo.",
+        "Meu filho de repente começa a tremer ou estremecer sem nenhuma razão aparente.",
+        "Quando meu filho não sabe exatamente o que vai acontecer, ele trava e não consegue fazer as coisas.",
+        "Meu filho se preocupa quando pensa que fez algo de forma errada ou ruim.",
+        "Meu filho sempre precisa estar excessivamente preparado antes que as coisas aconteçam.",
+        "Meu filho tem medo de passar vergonha ou fazer papel de bobo na frente de outras pessoas.",
+        "Meu filho se preocupa muito em ficar longe de mim (pais/cuidadores).",
+        "Meu filho se preocupa que algo terrível possa acontecer com alguém da sua família.",
+        "Meu filho tem medo de ficar sozinho em casa.",
+        "Meu filho se preocupa em estar em lugares que são muito barulhentos, muito brilhantes ou muito cheios.",
+        "Meu filho de repente fica tonto ou sente que vai desmaiar sem motivo aparente.",
+        "Meu filho se preocupa muito se não sabe o que vai acontecer (ex: se os planos mudam repentinamente).",
+        "Meu filho se preocupa em ter que dormir sozinho."
+    ];
+
+    // Geração dinâmica das perguntas na tabela
+    const tbody = document.getElementById('questionsBody');
+    questions.forEach((q, index) => {
+        let num = index + 1;
+        let tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong>${num}</strong></td>
+            <td>${q}</td>
+            <td><input type="radio" name="q${num}" value="0" required></td>
+            <td><input type="radio" name="q${num}" value="1"></td>
+            <td><input type="radio" name="q${num}" value="2"></td>
+            <td><input type="radio" name="q${num}" value="3"></td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById('ascForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Coleta de dados
+        let v = [0]; // Index 0 vazio para usar index 1 a 24
+        for(let i = 1; i <= 24; i++) {
+            let val = parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+            v.push(val);
+        }
+
+        // Cálculos Subescalas e Total Único
+        const PA = v[2] + v[4] + v[7] + v[15] + v[17];
+        const AA = v[1] + v[3] + v[8] + v[12] + v[13] + v[22];
+        const SA = v[6] + v[11] + v[18] + v[19] + v[20] + v[24];
+        const U = v[5] + v[6] + v[9] + v[10] + v[14] + v[16] + v[21] + v[23]; 
+        
+        let Total = 0;
+        for(let i=1; i<=24; i++) Total += v[i];
+
+        // Lógica de Interpretação - Escore Total
+        let totalInt = "";
+        let totalDesc = "";
+        if (Total <= 23) {
+            totalInt = "Rastreio Negativo / Ansiedade Esperada";
+            totalDesc = "Os sintomas estão dentro do padrão comportamental comum. Indica reações controladas ou flutuações contextuais normais.";
+        } else if (Total <= 43) {
+            totalInt = "Sinal de Alerta / Ansiedade Moderada";
+            totalDesc = "Traços de ansiedade clinicamente perceptíveis que impactam o bem-estar. Recomenda-se acompanhamento psicoterapêutico (TCC ou manejo em ABA).";
+        } else {
+            totalInt = "Ansiedade Severa / Alta Probabilidade de Comorbidade";
+            totalDesc = "Sofrimento psíquico severo e prejuízo funcional substancial. Exige encaminhamento imediato para avaliação psiquiátrica/neurológica e suporte multidisciplinar.";
+        }
+
+        // Lógica de Interpretação - Subescalas
+        const getLevel = (score, modLim, sevLim) => {
+            if(score < modLim) return { text: "Baixo / Esperado", sev: false, color: "green" };
+            if(score < sevLim) return { text: "Moderado", sev: false, color: "#d35400" };
+            return { text: "Severo", sev: true, color: "red" };
+        };
+
+        const resPA = getLevel(PA, 6, 11);
+        const resAA = getLevel(AA, 6, 12);
+        const resSA = getLevel(SA, 6, 12);
+        const resU = getLevel(U, 8, 16);
+
+        // Preenchendo o HTML
+        document.getElementById('totalScore').innerText = Total;
+        document.getElementById('totalInterpret').innerText = totalInt;
+        document.getElementById('totalDesc').innerText = totalDesc;
+        
+        document.getElementById('scorePA').innerText = PA;
+        document.getElementById('levelPA').innerHTML = `<span style="color:${resPA.color}">${resPA.text}</span>`;
+        
+        document.getElementById('scoreAA').innerText = AA;
+        document.getElementById('levelAA').innerHTML = `<span style="color:${resAA.color}">${resAA.text}</span>`;
+        
+        document.getElementById('scoreSA').innerText = SA;
+        document.getElementById('levelSA').innerHTML = `<span style="color:${resSA.color}">${resSA.text}</span>`;
+        
+        document.getElementById('scoreU').innerText = U;
+        document.getElementById('levelU').innerHTML = `<span style="color:${resU.color}">${resU.text}</span>`;
+
+        // Alerta de Severidade
+        if(resPA.sev || resAA.sev || resSA.sev || resU.sev) {
+            document.getElementById('severeAlert').style.display = "block";
+        }
+
+        // Registro das Respostas (Para o PDF)
+        const labels = ["0 - Nunca", "1 - Às vezes", "2 - Frequentemente", "3 - Sempre"];
+        let logHtml = "";
+        for(let i = 1; i <= 24; i++) {
+            logHtml += `<li><strong>Item ${i}:</strong> ${labels[v[i]]}</li>`;
+        }
+        document.getElementById('answersList').innerHTML = logHtml;
+
+        // Data Atual
+        const hoje = new Date();
+        document.getElementById('evalDate').innerText = hoje.toLocaleDateString('pt-BR') + ' às ' + hoje.toLocaleTimeString('pt-BR');
+
+        // Transição de tela
+        document.getElementById('form-section').style.display = "none";
+        document.getElementById('result-section').style.display = "block";
+        window.scrollTo(0, 0);
+    });
+</script>
+
+</body>
+</html>
